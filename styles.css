@@ -423,7 +423,7 @@ img, svg { display: block; }
 /* ---- skills ---- */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
 .skill-card {
@@ -659,6 +659,7 @@ img, svg { display: block; }
   opacity: 0;
   transition: opacity .3s;
 }
+.proj.proj-wide { grid-column: span 2; border-color: var(--border-2); }
 .proj:hover { border-color: var(--border-2); transform: translateY(-4px); }
 .proj:hover::before { opacity: 1; }
 .proj > * { position: relative; }
@@ -935,6 +936,7 @@ img, svg { display: block; }
     box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8);
   }
   .projects-grid { grid-template-columns: 1fr; }
+  .proj.proj-wide { grid-column: auto; }
   .stats { grid-template-columns: 1fr 1fr; }
   .hero h1 { font-size: clamp(2.4rem, 12vw, 3.4rem); }
 }

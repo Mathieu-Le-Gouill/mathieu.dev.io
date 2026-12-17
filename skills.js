@@ -10,12 +10,40 @@
 
   // inline fallback icons for skills without a brand logo
   const ICONS = {
-    generative: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>'
+    generative: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    rag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>'
   };
 
   const CARDS = [
     {
-      title: 'AI / Machine Learning',
+      title: 'Agentic AI / LLM',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.4 17M12 11.5l5.6 5.5M7.5 19h9"/></svg>',
+      skills: [
+        { name: 'LangChain / LangGraph', slug: 'langchain', level: 'expert',
+          desc: 'Orchestrating LLM agents & multi-agent workflows.',
+          subs: ['Multi-agent', 'Tool calling', 'State graphs', 'Handoffs'],
+          project: { label: 'Agent-Platform', url: REPO + 'Agent-Platform' } },
+        { name: 'Langfuse · Tracing', slug: 'langfuse', level: 'proficient',
+          desc: 'Observability for agents & LLM workflows in production.',
+          subs: ['Langfuse', 'LangSmith', 'Traces', 'Cost & latency'],
+          context: 'Used @ IMIOS · Crédit Mutuel Arkéa' },
+        { name: 'Guardrails & Evals', icon: 'shield', level: 'proficient',
+          desc: 'Making agent behaviour safe, measurable and reliable.',
+          subs: ['Input / output guardrails', 'Eval suites', 'LLM evaluation', 'Fine-tuning'],
+          project: { label: 'Agent-Platform', url: REPO + 'Agent-Platform' } },
+        { name: 'RAG', icon: 'rag', level: 'expert',
+          desc: 'Retrieval-augmented pipelines over private data.',
+          subs: ['Vector stores', 'Embeddings', 'FastAPI', 'Docker'],
+          project: { label: 'LangChain_RAG', url: REPO + 'LangChain_RAG' } },
+        { name: 'MCP', slug: 'modelcontextprotocol', level: 'proficient',
+          desc: 'Model Context Protocol tools & integrations.',
+          subs: ['Tool servers', 'Providers', 'Integrations'],
+          project: { label: 'Agent-Platform', url: REPO + 'Agent-Platform' } }
+      ]
+    },
+    {
+      title: 'Machine / Deep Learning',
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.9.6A3 3 0 0 0 4 11a3 3 0 0 0 1.5 5.6A3 3 0 0 0 12 19m0-14a3 3 0 1 1 5.9.6A3 3 0 0 1 20 11a3 3 0 0 1-1.5 5.6A3 3 0 0 1 12 19m0-14v14"/></svg>',
       skills: [
         { name: 'PyTorch', slug: 'pytorch', level: 'expert',
@@ -26,18 +54,18 @@
           desc: 'Attention architectures implemented from scratch.',
           subs: ['Multi-Head Attention', 'BERT', 'CamemBERT', 'Tokenizers'],
           project: { label: 'Transformer-EN-FR', url: REPO + 'Transformer-EN-FR' } },
-        { name: 'LangChain / RAG', slug: 'langchain', level: 'expert',
-          desc: 'Retrieval-augmented pipelines over private data.',
-          subs: ['LangGraph', 'Langfuse', 'Vector stores', 'Embeddings'],
-          project: { label: 'LangChain_RAG', url: REPO + 'LangChain_RAG' } },
         { name: 'Scikit-learn', slug: 'scikitlearn', level: 'proficient',
           desc: 'Classical ML & regression modelling.',
           subs: ['Pipelines', 'Regression', 'Model selection'],
           context: 'Used @ InterDigital' },
+        { name: 'NumPy / Pandas', slug: 'pandas', level: 'proficient',
+          desc: 'Data wrangling & numerical computing.',
+          subs: ['NumPy', 'Pandas', 'TensorFlow', 'Data versioning'],
+          context: 'Used @ InterDigital' },
         { name: 'Generative Models', icon: 'generative', level: 'proficient',
           desc: 'Autoencoders & latent generative models.',
-          subs: ['VQ-VAE', 'β-VAE', 'Diffusion', 'MNIST'],
-          project: { label: 'VQ-VAE', url: REPO + 'Vector_Quantized_Variatonal_Autoencoder' } }
+          subs: ['VAE', 'β-VAE', 'VQ-VAE', 'Image reconstruction'],
+          project: { label: 'VQ-VAE', url: REPO + 'Vector_Quantized_Variational_Autoencoder' } }
       ]
     },
     {
@@ -45,25 +73,25 @@
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
       skills: [
         { name: 'C++', slug: 'cplusplus', level: 'expert',
-          desc: 'Modern C++ for high-performance compute.',
-          subs: ['C++17', 'Templates', 'RAII', 'STL'],
-          project: { label: 'Deep_Library_Cpp', url: REPO + 'Deep_Libray_Cpp' } },
+          desc: 'Modern C++ for high-performance compute & apps.',
+          subs: ['C++23', 'Variadic templates', 'Header-only', 'Qt'],
+          project: { label: 'Deep_Library_Cpp', url: REPO + 'Deep_Library_Cpp' } },
         { name: 'Python', slug: 'python', level: 'expert',
-          desc: 'Daily language for ML, tooling & APIs.',
-          subs: ['asyncio', 'typing', 'NumPy', 'Pandas'],
-          project: { label: 'Mini-Git', url: REPO + 'Mini-Git' } },
-        { name: 'SIMD / CUDA', slug: 'nvidia', level: 'familiar',
-          desc: 'Low-level vectorisation for CPU & GPU.',
-          subs: ['AVX', 'Intrinsics', 'Kernels', 'Cache-aware'],
-          project: { label: 'Deep_Library_Cpp', url: REPO + 'Deep_Libray_Cpp' } },
+          desc: 'Daily language for agents, ML, tooling & APIs.',
+          subs: ['asyncio', 'Pydantic', 'typing', 'pytest'],
+          project: { label: 'Agent-Platform', url: REPO + 'Agent-Platform' } },
+        { name: 'SIMD / CUDA', slug: 'nvidia', level: 'proficient',
+          desc: 'Low-level vectorisation for CPU, GPU basics.',
+          subs: ['SSE2', 'AVX2', 'AVX-512', 'CUDA (basics)'],
+          project: { label: 'Deep_Library_Cpp', url: REPO + 'Deep_Library_Cpp' } },
         { name: 'Java / C', slug: 'openjdk', level: 'proficient',
           desc: 'Systems & Android application development.',
           subs: ['Android', 'JNI', 'Embedded'],
           context: 'Used @ InterDigital · Genesys' },
-        { name: 'Rust', slug: 'rust', level: 'learning',
-          desc: 'Exploring memory-safe systems programming.',
-          subs: ['Ownership', 'Cargo', 'OAuth / PKCE'],
-          context: {label: 'OAuth2-Rust', url: REPO + 'OAuth2-Rust'} }
+        { name: 'Rust', slug: 'rust', level: 'familiar',
+          desc: 'Memory-safe systems & security programming.',
+          subs: ['Ownership', 'Cargo', 'OAuth2', 'JWT'],
+          project: { label: 'OAuth2-Rust', url: REPO + 'OAuth2-Rust' } }
       ]
     },
     {
@@ -78,14 +106,14 @@
           desc: 'Serving models as clean REST APIs.',
           subs: ['Uvicorn', 'Pydantic', 'REST', 'TOCK'],
           project: { label: 'LangChain_RAG', url: REPO + 'LangChain_RAG' } },
-        { name: 'Cloud · GCP / Azure', slug: 'googlecloud', level: 'familiar',
+        { name: 'Cloud · GCP / Azure / AWS', slug: 'googlecloud', level: 'familiar',
           desc: 'Deploying & evaluating models in the cloud.',
-          subs: ['Google Cloud', 'Azure ML', 'Vertex AI'],
-          context: 'Used @ Crédit Mutuel Arkéa' },
+          subs: ['Google Cloud', 'Azure ML', 'AWS'],
+          context: 'Used @ Crédit Mutuel Arkéa · InterDigital' },
         { name: 'Git / CMake', slug: 'git', level: 'expert',
           desc: 'Version control & C++ build systems.',
           subs: ['Git', 'CMake', 'Make', 'CI'],
-          project: { label: 'Deep_Library_Cpp', url: REPO + 'Deep_Libray_Cpp' } },
+          project: { label: 'Deep_Library_Cpp', url: REPO + 'Deep_Library_Cpp' } },
         { name: 'Kubernetes / CI', slug: 'kubernetes', level: 'familiar',
           desc: 'Orchestration & continuous delivery.',
           subs: ['K8s', 'Jenkins', 'CI/CD'],
